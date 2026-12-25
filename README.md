@@ -27,13 +27,20 @@ VTM bridges modern streaming with physical media aesthetics. Instead of plain li
 - Choose single album cover art OR auto-generate a 2×2 4-quadrant mosaic collage from playlist tracks directly onto the CD face.
 
 ### 🎨 Refreshing Palette & Theme Engine
-- Includes 5 dynamic appearance themes (zero dark purple):
+- Includes 5 dynamic appearance themes:
   - **Tangerine Light** (Paper & Sun)
   - **Solar Light** (Warm Amber)
   - **Cobalt Light** (Electric Blue)
   - **Crimson Night** (Fiery Dark Red)
   - **Ember Night** (Slate Dark)
 - Configurable offline storage quota cap (50 MB / 150 MB / 500 MB / 1 GB).
+
+---
+
+## 🚧 Active Development & Upcoming Features
+
+- [ ] **Custom Playlist CD Thumbnails**: Enhanced custom cover uploader and dynamic 4-quadrant artwork collage editor for saved playlist CD disc faces.
+- [ ] **Track & Playlist Sharing**: Native Android system share sheet integration and deep-link generation for tracks, albums, and custom CD pressings.
 
 ---
 
