@@ -8,7 +8,7 @@ VTM bridges modern streaming with physical media aesthetics. Instead of plain li
 
 ## 📸 Screenshots
 
-| 3D Search Envelopes | Search results & Envelopes | Your library |
+| 3D Search Envelopes | Player screen | Your library |
 | :---: | :---: | :---: |
 | <img src="screenshots/search_envelopes.jpeg" width="240" /> | <img src="screenshots/playlist_bookshelf.jpeg" width="240" /> | <img src="screenshots/full_player.jpeg" width="240" /> |
 
