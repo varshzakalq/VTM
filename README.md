@@ -6,6 +6,14 @@ VTM bridges modern streaming with physical media aesthetics. Instead of plain li
 
 ---
 
+## 📸 Screenshots
+
+| 3D Search Envelopes | Playlist Bookshelf & Envelopes | Printed CD Full Player |
+| :---: | :---: | :---: |
+| ![Search Envelopes](screenshots/search_envelopes.png) | ![Playlist Bookshelf](screenshots/playlist_bookshelf.png) | ![Full Player](screenshots/full_player.png) |
+
+---
+
 ## 🌟 Highlights & Features
 
 ### 💿 Printed CD Aesthetic
