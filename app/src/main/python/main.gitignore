@@ -1,0 +1,9 @@
+# Virtual Environment
+venv/
+../../../../../../OneDrive/Desktop/VTmusic/env/
+ENV/
+.venv/
+
+# Python Cache
+__pycache__/
+*.pyc

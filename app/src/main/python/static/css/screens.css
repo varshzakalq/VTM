@@ -1,0 +1,1406 @@
+/* ---------- Home Screen ---------- */
+.home-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0 6px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  display: grid;
+  place-items: center;
+}
+.brand-mark .ico { width: 19px; height: 19px; }
+
+.brand-word {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.greeting {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+.hero-title {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.6px;
+  margin-top: 4px;
+  color: var(--ink);
+}
+
+/* ---------- 'You May Also Like' Horizontal Row ---------- */
+.disc-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -20px;
+  padding: 6px 20px 14px;
+  scroll-padding: 0 20px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.disc-row::-webkit-scrollbar { display: none; }
+
+.disc-card {
+  position: relative;
+  flex: 0 0 68%;
+  max-width: 248px;
+  --tile-bg: var(--surface);
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--tile-bg), var(--tile-bg)),
+    conic-gradient(from 135deg, var(--glow-a), var(--glow-c) 38%, rgba(var(--poster-rgb, 255, 110, 40), 0.72) 64%, var(--glow-c) 86%, var(--glow-a));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border-radius: 22px;
+  padding: 14px;
+  scroll-snap-align: start;
+  text-align: left;
+  box-shadow: var(--tile-glow);
+  contain: layout style;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.disc-card:active { transform: scale(0.98); }
+
+.disc-card-visual {
+  position: relative;
+  height: 122px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--env-base) 78%, rgb(var(--poster-rgb, 185, 145, 105)) 22%);
+  border-radius: 16px;
+  overflow: hidden;
+  contain: layout paint;
+}
+.disc-card-bg {
+  position: absolute;
+  inset: -14px;
+  width: calc(100% + 28px);
+  height: calc(100% + 28px);
+  object-fit: cover;
+  filter: blur(10px) saturate(1.38) brightness(0.98);
+  transform: translate3d(0, 0, 0) scale(1.12);
+  opacity: 0.92;
+  pointer-events: none;
+  z-index: 0;
+}
+.disc-card-visual .cd-disc {
+  position: relative;
+  z-index: 1;
+  width: 96px;
+  height: 96px;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.disc-card:hover .disc-card-visual .cd-disc {
+  transform: rotate(22deg) scale(1.04);
+}
+.disc-card-play {
+  position: absolute;
+  z-index: 2;
+  right: 10px;
+  bottom: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow);
+}
+.disc-card-play .ico { width: 15px; height: 15px; }
+
+.dc-meta b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dc-meta span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Playlist Grid (Home) ---------- */
+.pl-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 14px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.pl-tile {
+  display: block;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+}
+
+.pl-cover {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--elevated), var(--elevated)),
+    conic-gradient(from 135deg, var(--glow-a), var(--glow-c) 40%, var(--glow-b) 68%, var(--glow-c) 88%, var(--glow-a));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  box-shadow: var(--tile-glow);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pl-tile:active .pl-cover { transform: scale(0.97); }
+
+.pl-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pl-cover.mosaic {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+}
+.pl-cover.single img {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+.pl-cover .cd-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  pointer-events: none;
+}
+
+.pl-tile.add .pl-cover {
+  background: transparent;
+  border: 2px dashed var(--border);
+  box-shadow: none;
+}
+.pl-tile.add:hover .pl-cover {
+  background: var(--surface);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pl-tile.add .pl-cover .ico { width: 32px; height: 32px; }
+
+.pl-name {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pl-sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 1px;
+}
+
+/* ---------- Screen Headers ---------- */
+.screen-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 8px;
+}
+.screen-head-split {
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.screen-title {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+.screen-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+.head-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0 14px;
+}
+
+/* ---------- Search Screen & Stacked Envelopes ---------- */
+.search-head {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: 0 -20px;
+  padding: 14px 20px 10px;
+  background: color-mix(in srgb, var(--bg) 96%, transparent);
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 4px 4px 16px;
+  box-shadow: var(--shadow);
+}
+.search-box .ico { color: var(--muted); }
+.search-box input { flex: 1; min-width: 0; font-size: 14px; }
+.search-btn {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 9px 18px;
+  border-radius: 999px;
+}
+
+.builder-banner {
+  margin-top: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.builder-banner[hidden] { display: none; }
+.bb-info { flex: 1; min-width: 140px; }
+.bb-label { display: block; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.65; }
+.bb-name { font-weight: 700; font-size: 15px; }
+.bb-count { font-size: 12px; opacity: 0.7; margin-left: 6px; font-weight: 500; }
+.bb-actions { display: flex; gap: 8px; }
+.bb-actions .pill { height: 34px; font-size: 12px; padding: 0 13px; background: rgba(255, 255, 255, 0.14); border-color: transparent; color: inherit; }
+.bb-actions .pill.primary { background: var(--accent); color: var(--on-accent); }
+
+.search-stack-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 2px 10px;
+}
+
+/* ---------- Search Screen & Stacked Reference Envelopes ---------- */
+.envelope-stack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  padding: 12px 6px 54px;
+  overflow-x: clip;
+}
+
+.env-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-top: -22px;
+  min-height: 128px;
+  border-radius: 22px;
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 255, 77, 28)) 90%, #000000 10%);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 12px 24px -6px rgba(0, 0, 0, 0.36),
+    0 0 18px -4px rgba(var(--poster-rgb, 255, 77, 28), 0.36);
+  padding: 26px 14px 14px 18px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  contain: layout style;
+  z-index: var(--stack-z, 1);
+  cursor: pointer;
+  overflow: visible;
+}
+.env-card:first-child { margin-top: 0; padding-top: 14px; }
+.env-card:nth-child(3n+1) { transform: rotate(-1.1deg); }
+.env-card:nth-child(3n+2) { transform: rotate(0.9deg); }
+.env-card:nth-child(3n)   { transform: rotate(-0.4deg); }
+.env-card.playing { z-index: 1150; }
+
+.env-tab { display: none; }
+
+.env-inner {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 100px;
+}
+
+/* Song details on the left side of the envelope */
+.env-body {
+  position: relative;
+  z-index: 4;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 4px;
+}
+
+/* 3D Right-Side Pocket Containing a Single CD */
+.env-cd-pocket {
+  position: relative;
+  width: 104px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Recessed inner envelope cavity behind the CD */
+.env-pocket-recess {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.26);
+  box-shadow: inset 5px 0 12px rgba(0, 0, 0, 0.34);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Single CD tucked inside the 3D right pocket */
+.env-cd-disc {
+  position: relative;
+  z-index: 2;
+  width: 88px;
+  height: 88px;
+  margin-right: 6px;
+  transform: translate3d(0, 0, 0) rotate(0deg);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Front 3D Envelope Pocket Lip covering the right half of the CD at rest */
+.env-pocket-front {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 62px;
+  z-index: 3;
+  border-radius: 6px 16px 16px 6px;
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 255, 77, 28)) 84%, #000000 16%);
+  border-left: 1.5px solid rgba(255, 255, 255, 0.22);
+  box-shadow: -6px 0 14px -6px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 10px;
+  pointer-events: none;
+}
+.env-pocket-slit {
+  position: absolute;
+  left: -2px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.28);
+}
+.env-pocket-stamp {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.72;
+  color: #FFFFFF;
+}
+
+/* Highlighted (Clicked) Envelope: pops out of deck + slides its single CD from RIGHT to LEFT */
+.env-card.highlighted {
+  z-index: 1200;
+  transform: translate3d(0, -6px, 0) scale(1.02) rotate(0deg);
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgb(var(--poster-rgb, 255, 77, 28));
+  box-shadow:
+    0 20px 38px -12px rgba(0, 0, 0, 0.48),
+    0 0 26px -2px rgba(var(--poster-rgb, 255, 77, 28), 0.62);
+}
+[data-theme="night"] .env-card,
+[data-theme="slate"] .env-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 239, 51, 64)) 46%, #120D0B 54%);
+}
+[data-theme="night"] .env-card.highlighted,
+[data-theme="slate"] .env-card.highlighted {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 239, 51, 64)) 60%, #120D0B 40%);
+}
+[data-theme="night"] .env-pocket-front,
+[data-theme="slate"] .env-pocket-front {
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 239, 51, 64)) 56%, #100B0A 44%);
+}
+
+.env-card.highlighted .env-cd-disc {
+  transform: translate3d(-52px, 0, 0) rotate(-26deg);
+}
+
+.env-card.highlighted.playing .env-cd-disc {
+  animation: cdSlideSpin 26s linear 0.34s infinite;
+}
+.env-card.highlighted.playing .env-cd-disc.paused {
+  animation-play-state: paused;
+}
+@keyframes cdSlideSpin {
+  from { transform: translate3d(-52px, 0, 0) rotate(-26deg); }
+  to   { transform: translate3d(-52px, 0, 0) rotate(-386deg); }
+}
+
+.env-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.env-artist {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.84);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.env-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.env-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  border: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.env-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+/* ---------- Simple 3D Card Stack Track Lists (Liked, Playlist, Downloads, Genres) ---------- */
+.song-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 18px;
+}
+
+.song-card {
+  position: relative;
+  z-index: var(--stack-z, 1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -12px;
+  padding: 17px 13px 11px;
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 255, 77, 28)) 88%, #000000 12%);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  border-radius: 19px;
+  box-shadow:
+    0 10px 18px -6px rgba(0, 0, 0, 0.34),
+    0 0 16px -4px rgba(var(--poster-rgb, 255, 77, 28), 0.36);
+  contain: layout style paint;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.song-card:first-child { margin-top: 0; padding-top: 12px; }
+
+.song-card.playing {
+  z-index: 1200;
+  transform: translate3d(0, -3px, 0) scale(1.012);
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgb(var(--poster-rgb, 255, 77, 28));
+  box-shadow:
+    0 16px 28px -10px rgba(0, 0, 0, 0.44),
+    0 0 22px -2px rgba(var(--poster-rgb, 255, 77, 28), 0.62);
+}
+
+[data-theme="night"] .song-card,
+[data-theme="slate"] .song-card {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 239, 51, 64)) 46%, #120D0B 54%);
+}
+[data-theme="night"] .song-card.playing,
+[data-theme="slate"] .song-card.playing {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: color-mix(in srgb, rgb(var(--poster-rgb, 239, 51, 64)) 62%, #120D0B 38%);
+}
+
+.song-card .song-title {
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+.song-card .song-artist {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.song-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+.song-thumb-cd {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.song-info { flex: 1; min-width: 0; }
+.song-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.song-artist {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.actions button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: transform 0.1s, background 0.15s;
+}
+.actions button:hover { background: var(--elevated); }
+.actions button:active { transform: scale(0.92); }
+.actions button .ico { width: 16px; height: 16px; }
+.actions .like-btn.liked { color: var(--red); border-color: color-mix(in srgb, var(--red) 40%, transparent); }
+.actions button.done { color: var(--green); border-color: var(--green); }
+.actions button.downloading {
+  position: relative;
+  color: var(--accent);
+  border-color: transparent;
+}
+.dl-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.dl-ring-bg,
+.dl-ring-fg {
+  fill: none;
+  stroke-width: 2.3;
+}
+.dl-ring-bg { stroke: color-mix(in srgb, var(--accent) 24%, transparent); }
+.dl-ring-fg {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.25s linear;
+}
+.dl-pct {
+  position: relative;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Download Unblur Reveal & Hold-to-Delete ---------- */
+.song-card[data-allow-hold-delete="1"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  overflow: hidden;
+}
+.song-card.downloading .song-main {
+  filter: blur(var(--dl-blur, 12px));
+  opacity: calc(0.42 + (var(--dl-pct, 0) / 100) * 0.58);
+  transition: filter 0.26s linear, opacity 0.26s linear;
+}
+.dl-prog-pill {
+  position: absolute;
+  left: 14px;
+  right: 162px;
+  bottom: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 4;
+  pointer-events: none;
+}
+.dl-prog-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+}
+.dl-prog-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  overflow: hidden;
+}
+.dl-prog-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #FFFFFF;
+  transition: width 0.26s linear;
+}
+
+.dl-hold-del-btn {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #FF3B30;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 8px 18px -4px rgba(255, 59, 48, 0.65);
+  z-index: 6;
+  flex-shrink: 0;
+  animation: holdPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dl-hold-del-btn .ico { width: 14px; height: 14px; }
+.song-card.hold-delete .actions { display: none; }
+.song-card.hold-delete .dl-hold-del-btn { display: inline-flex; }
+.song-card.hold-delete {
+  border-color: rgba(255, 59, 48, 0.9);
+  box-shadow:
+    0 14px 26px -8px rgba(0, 0, 0, 0.45),
+    0 0 20px -2px rgba(255, 59, 48, 0.65);
+}
+@keyframes holdPop {
+  from { opacity: 0; transform: scale(0.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Genres Screen ---------- */
+.genre-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.genre-sleeve {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: 20px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    conic-gradient(from 135deg, var(--g-color, var(--accent)), var(--glow-c) 42%, var(--glow-b) 70%, var(--glow-c) 90%, var(--g-color, var(--accent)));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--tile-glow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.genre-sleeve:hover { transform: translateY(-3px); }
+.genre-sleeve.active {
+  box-shadow: 0 0 24px -2px var(--g-color, var(--accent)), var(--tile-glow);
+}
+
+.genre-swatch {
+  width: 34px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--g-color, var(--accent));
+  margin-bottom: 14px;
+}
+.genre-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.genre-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.genre-mini-cd {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 68px;
+  height: 68px;
+  opacity: 0.85;
+}
+
+/* ---------- Library Screen: Bookshelf ("The Personal Curation") ---------- */
+.bookshelf-wrap {
+  margin: 8px -20px 6px;
+  padding: 18px 0 0;
+  background: color-mix(in srgb, var(--surface) 55%, var(--bg));
+  border-top: 1px solid var(--line);
+}
+
+.bookshelf-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px 10px;
+}
+.bookshelf-header h3 { font-size: 16px; font-weight: 700; }
+.bookshelf-header span { font-size: 12px; color: var(--muted); }
+
+.bookshelf-scroll {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 18px 20px 0;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  min-height: 224px;
+}
+.bookshelf-scroll::-webkit-scrollbar { display: none; }
+
+.shelf-ledge {
+  height: 14px;
+  background: linear-gradient(to bottom, var(--shelf-wood), var(--shelf-edge));
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 18px -10px rgba(0, 0, 0, 0.35);
+}
+
+.shelf-add-spine {
+  flex: 0 0 auto;
+  width: 48px;
+  height: 164px;
+  border-radius: 10px 10px 4px 4px;
+  border: 1.5px dashed var(--accent);
+  background: color-mix(in srgb, var(--surface) 75%, transparent);
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: var(--tile-glow);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.shelf-add-spine:hover {
+  transform: translateY(-4px);
+  background: var(--surface);
+}
+.shelf-add-spine span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.bookshelf-empty-note {
+  font-size: 13px;
+  color: var(--muted);
+  align-self: center;
+  padding: 0 12px;
+  line-height: 1.4;
+}
+
+/* Standing Book / Jewel-Case Spine */
+.book-spine {
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--sp-w, 34px);
+  height: var(--sp-h, 178px);
+  border-radius: 4px 4px 2px 2px;
+  background: var(--sp-color, #2E4057);
+  color: var(--sp-ink, #FAF8F5);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  box-shadow: inset -3px 0 8px rgba(0, 0, 0, 0.18), 2px 0 8px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
+  padding: 10px 4px;
+  scroll-snap-align: center;
+  transform: rotate(var(--sp-tilt, 0deg));
+  transform-origin: bottom center;
+  transition:
+    width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.3s ease,
+    box-shadow 0.3s ease;
+  overflow: hidden;
+  text-align: left;
+}
+.book-spine:hover { transform: translateY(-5px) rotate(0deg); }
+
+.spine-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: 128px;
+  transition: opacity 0.2s ease;
+}
+.spine-idx {
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+  transition: opacity 0.2s ease;
+}
+
+/* Front-facing expanded book/album jacket on the shelf with smooth open animation */
+.book-spine.open {
+  width: 158px;
+  height: 172px;
+  padding: 0;
+  transform: translateY(-4px) rotate(0deg);
+  border-radius: 8px;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.5);
+}
+.book-spine.open .spine-label,
+.book-spine.open .spine-idx {
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+.book-front {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.92);
+  pointer-events: none;
+  background: var(--sp-color, #1E293B);
+  transition: opacity 0.28s ease 0.08s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.book-spine.open .book-front {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+.book-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.book-front-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 14, 12, 0.92) 8%, rgba(15, 14, 12, 0.15) 65%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 10px;
+  color: #fff;
+}
+.book-front-title {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-front-artist {
+  font-size: 10px;
+  opacity: 0.78;
+  margin-top: 2px;
+}
+.book-front-play {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #171614;
+  display: grid;
+  place-items: center;
+}
+.book-front-play .ico { width: 13px; height: 13px; }
+
+/* ---------- 3D Library Envelopes (Liked Songs + Saved Playlists) ---------- */
+.envelope-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 12px;
+  padding-top: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.folder-env {
+  position: relative;
+  width: 90%;
+  max-width: 100%;
+  min-width: 0;
+  justify-self: center;
+  margin-inline: auto;
+  text-align: left;
+  padding-top: 25px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.folder-env:hover { transform: translate3d(0, -4px, 0); }
+.folder-env:active { transform: scale(0.98); }
+
+/* 3D Back folder wall + top-left tab + recessed cavity shadow */
+.fe-back {
+  position: absolute;
+  top: 7px;
+  left: 2px;
+  right: 2px;
+  height: 45px;
+  border-radius: 13px 13px 0 0;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--fe-color, var(--accent)) 84%, #000 16%),
+    color-mix(in srgb, var(--fe-color, var(--accent)) 62%, #000 38%));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -10px 16px rgba(0, 0, 0, 0.28),
+    0 8px 16px -8px rgba(0, 0, 0, 0.35);
+}
+.fe-back::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 46%;
+  height: 13px;
+  border-radius: 9px 9px 0 0;
+  background: color-mix(in srgb, var(--fe-color, var(--accent)) 86%, #000 14%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Peeking media cards / CDs inside the 3D envelope pocket */
+.fe-peek {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 43px;
+  margin-bottom: -21px;
+  padding: 0 8px;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.folder-env:hover .fe-peek {
+  transform: translateY(-5px);
+}
+.fe-peek-card {
+  width: 43px;
+  height: 43px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--surface);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  background: var(--elevated);
+  margin: 0 -6px;
+}
+.fe-peek-card:nth-child(1) { transform: rotate(-10deg) translateY(4px); }
+.fe-peek-card:nth-child(2) { transform: rotate(2deg) translateY(-2px); z-index: 2; }
+.fe-peek-card:nth-child(3) { transform: rotate(10deg) translateY(4px); }
+.fe-peek-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.fe-peek-cd {
+  width: 47px;
+  height: 47px;
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.32);
+}
+
+/* 3D Front envelope pocket with angled crease, rim light & glowing shadow */
+.fe-pocket {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  min-width: 0;
+  border-radius: 14px;
+  padding: 14px 12px 12px;
+  min-height: 79px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, transparent 42%, rgba(0, 0, 0, 0.18) 100%),
+    var(--fe-color, var(--accent));
+  color: var(--fe-ink, #FFFFFF);
+  border: 0;
+  box-shadow:
+    0 12px 22px -10px rgba(0, 0, 0, 0.45),
+    0 0 20px -3px color-mix(in srgb, var(--fe-color, var(--accent)) 52%, transparent),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.36);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.fe-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding-right: 26px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fe-count {
+  font-size: 11px;
+  opacity: 0.85;
+  margin-top: 2px;
+}
+.fe-badge {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  display: grid;
+  place-items: center;
+}
+.fe-badge .ico { width: 13.5px; height: 13.5px; }
+
+/* ---------- Custom CD Cover Creator Lab ---------- */
+.cd-creator-card {
+  border-radius: 22px;
+  padding: 18px;
+  border: 1.5px solid transparent;
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    conic-gradient(from 135deg, var(--glow-a), var(--glow-c) 40%, var(--glow-b) 70%, var(--glow-c) 90%, var(--glow-a));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  box-shadow: var(--tile-glow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cd-creator-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.cd-creator-preview {
+  width: 116px;
+  height: 116px;
+  flex-shrink: 0;
+}
+
+.cd-creator-controls {
+  flex: 1;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.segmented {
+  display: inline-flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.seg-btn {
+  flex: 1;
+  min-width: 64px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background 0.15s, color 0.15s;
+}
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.seg-btn .ico { width: 14px; height: 14px; }
+
+.cd-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.cd-slots-grid.single-mode {
+  grid-template-columns: 1fr;
+}
+
+.cd-slot-btn {
+  position: relative;
+  aspect-ratio: 1;
+  max-height: 74px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px dashed var(--border);
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+.cd-slot-btn.has-img { border-style: solid; }
+.cd-slot-btn img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cd-slot-btn span {
+  position: relative;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+}
+
+.cd-creator-footer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.cd-select {
+  flex: 1;
+  min-width: 150px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+/* ---------- Settings & Storage Quota Panel ---------- */
+.settings-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.setting-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.setting-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.setting-label span:last-child {
+  font-weight: 500;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.theme-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.theme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.theme-chip.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent);
+}
+.theme-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.quota-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.quota-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+@media (max-width: 400px) {
+  .app { padding: env(safe-area-inset-top, 0px) 14px calc(186px + env(safe-area-inset-bottom, 0px)); }
+  .search-head { margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+  .bookshelf-wrap { margin: 8px -14px 6px; }
+  .bookshelf-header { padding: 0 14px 10px; }
+  .bookshelf-scroll { padding: 18px 14px 0; }
+  .disc-row { margin: 0 -14px; padding-left: 14px; padding-right: 14px; scroll-padding: 0 14px; }
+  .envelope-grid { gap: 18px 8px; }
+  .actions { gap: 4px; }
+  .actions button { width: 30px; height: 30px; }
+  .actions button .ico { width: 14px; height: 14px; }
+  .dl-prog-pill { right: 142px; }
+  .env-card { padding: 24px 12px 12px 14px; }
+  .env-cd-pocket { width: 88px; }
+  .env-cd-disc { width: 76px; height: 76px; }
+  .env-pocket-front { width: 54px; }
+  .env-card.highlighted .env-cd-disc { transform: translate3d(-42px, 0, 0) rotate(-26deg); }
+}
+
+@media (min-width: 640px) {
+  .search-head { margin: 0 -28px; padding: 14px 28px 10px; }
+  .disc-row { margin: 0 -28px; padding: 6px 28px 14px; scroll-padding: 0 28px; gap: 16px; }
+  .disc-card { flex: 0 0 212px; max-width: 232px; }
+  .bookshelf-wrap { margin: 8px -28px 6px; }
+  .bookshelf-header { padding: 0 28px 10px; }
+  .bookshelf-scroll { padding: 18px 28px 0; }
+  .pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 16px; }
+  .genre-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .envelope-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; }
+  .envelope-stack,
+  .song-list { max-width: 700px; margin-inline: auto; width: 100%; }
+  .cd-creator-top { flex-wrap: nowrap; }
+}
+
+@media (min-width: 960px) {
+  .search-head { margin: 0 -32px; padding: 14px 32px 10px; }
+  .disc-row { margin: 0 -32px; padding: 6px 32px 14px; scroll-padding: 0 32px; }
+  .bookshelf-wrap { margin: 8px -32px 6px; }
+  .bookshelf-header { padding: 0 32px 10px; }
+  .bookshelf-scroll { padding: 18px 32px 0; }
+  .pl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 18px; }
+  .genre-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .envelope-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 18px; }
+}
