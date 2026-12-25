@@ -10,7 +10,7 @@ VTM bridges modern streaming with physical media aesthetics. Instead of plain li
 
 | 3D Search Envelopes | Playlist Bookshelf & Envelopes | Printed CD Full Player |
 | :---: | :---: | :---: |
-| ![Search Envelopes](screenshots/search_envelopes.png) | ![Playlist Bookshelf](screenshots/playlist_bookshelf.png) | ![Full Player](screenshots/full_player.png) |
+| <img src="screenshots/search_envelopes.jpeg" width="240" /> | <img src="screenshots/playlist_bookshelf.jpeg" width="240" /> | <img src="screenshots/full_player.jpeg" width="240" /> |
 
 ---
 
